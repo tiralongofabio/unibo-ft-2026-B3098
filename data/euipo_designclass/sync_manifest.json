@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "environment": "prod",
+  "synced_at_utc": "2026-12-07T15:01:58Z",
+  "languages_headings": [
+    "it",
+    "en",
+    "de",
+    "fr",
+    "es"
+  ],
+  "languages_taxonomy": [
+    "en",
+    "it"
+  ],
+  "counts": {
+    "class_headings": 1365,
+    "taxonomy_concepts": 2756,
+    "harmonized_terms": 200
+  },
+  "quota_after_sync": {
+    "remaining": 991,
+    "limit": 1000
+  }
+}

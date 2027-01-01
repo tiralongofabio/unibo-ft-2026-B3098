@@ -1,0 +1,632 @@
+{
+  "cv_and_learning_curve": {
+    "classes": [
+      "02.02",
+      "02.04",
+      "03.01",
+      "06.01",
+      "06.03",
+      "06.04",
+      "09.01",
+      "12.16",
+      "14.02",
+      "14.03",
+      "14.04",
+      "26.05",
+      "32.01"
+    ],
+    "best_hybrid_alpha": 0.55,
+    "best_logreg_c": 0.15,
+    "unique_dossiers_count": 1388,
+    "raw_multiclass_reduced_count": 207,
+    "cv_ablation": [
+      {
+        "model_name": "1. Baseline BM25 (alpha=0.00)",
+        "accuracy_pct": 89.03,
+        "macro_f1_pct": 88.54,
+        "sibling_macro_f1_pct": 85.08,
+        "multiclass_log_loss": 0.6034,
+        "intra_macro_error_share_pct": 24.85
+      },
+      {
+        "model_name": "2. Baseline Dense ONNX (alpha=1.00)",
+        "accuracy_pct": 78.13,
+        "macro_f1_pct": 78.95,
+        "sibling_macro_f1_pct": 76.67,
+        "multiclass_log_loss": 0.654,
+        "intra_macro_error_share_pct": 27.24
+      },
+      {
+        "model_name": "3. Hybrid Search Nested (alpha=0.55)",
+        "accuracy_pct": 89.71,
+        "macro_f1_pct": 89.32,
+        "sibling_macro_f1_pct": 86.8,
+        "multiclass_log_loss": 0.4223,
+        "intra_macro_error_share_pct": 30.13
+      },
+      {
+        "model_name": "4. Nested GroupKFold De-Anisotropy LogReg (C=0.15)",
+        "accuracy_pct": 96.31,
+        "macro_f1_pct": 96.31,
+        "sibling_macro_f1_pct": 95.6,
+        "multiclass_log_loss": 0.1319,
+        "intra_macro_error_share_pct": 46.43
+      },
+      {
+        "model_name": "5. Full Level-1 GroupKFold (+ Gated Proximity <0.85)",
+        "accuracy_pct": 96.29,
+        "macro_f1_pct": 96.29,
+        "sibling_macro_f1_pct": 95.58,
+        "multiclass_log_loss": 0.134,
+        "intra_macro_error_share_pct": 46.75
+      }
+    ],
+    "post_centering_top_overlaps": [
+      {
+        "class_a": "14.02",
+        "class_b": "14.03",
+        "same_macro_class": true,
+        "mean_own_sim": 0.3952,
+        "mean_rival_sim": 0.1924,
+        "histogram_overlap_pct": 37.12,
+        "cohen_d": 1.43,
+        "gray_zone_pct": 9.51
+      },
+      {
+        "class_a": "14.03",
+        "class_b": "14.02",
+        "same_macro_class": true,
+        "mean_own_sim": 0.4543,
+        "mean_rival_sim": 0.1681,
+        "histogram_overlap_pct": 26.19,
+        "cohen_d": 2.05,
+        "gray_zone_pct": 9.2
+      },
+      {
+        "class_a": "03.01",
+        "class_b": "06.04",
+        "same_macro_class": false,
+        "mean_own_sim": 0.4302,
+        "mean_rival_sim": 0.0737,
+        "histogram_overlap_pct": 25.81,
+        "cohen_d": 2.01,
+        "gray_zone_pct": 8.22
+      },
+      {
+        "class_a": "14.02",
+        "class_b": "14.04",
+        "same_macro_class": true,
+        "mean_own_sim": 0.3952,
+        "mean_rival_sim": 0.3456,
+        "histogram_overlap_pct": 23.21,
+        "cohen_d": 0.39,
+        "gray_zone_pct": 9.51
+      },
+      {
+        "class_a": "03.01",
+        "class_b": "02.02",
+        "same_macro_class": false,
+        "mean_own_sim": 0.4302,
+        "mean_rival_sim": 0.046,
+        "histogram_overlap_pct": 23.01,
+        "cohen_d": 2.13,
+        "gray_zone_pct": 4.53
+      },
+      {
+        "class_a": "06.01",
+        "class_b": "06.03",
+        "same_macro_class": true,
+        "mean_own_sim": 0.5359,
+        "mean_rival_sim": 0.1122,
+        "histogram_overlap_pct": 20.23,
+        "cohen_d": 2.08,
+        "gray_zone_pct": 2.81
+      }
+    ],
+    "learning_curve": [
+      {
+        "train_samples_total": 438,
+        "train_samples_per_class": 33,
+        "global_macro_f1_pct": 93.41,
+        "global_macro_f1_std_pct": 2.17,
+        "sibling_macro_f1_pct": 92.82
+      },
+      {
+        "train_samples_total": 910,
+        "train_samples_per_class": 70,
+        "global_macro_f1_pct": 94.41,
+        "global_macro_f1_std_pct": 1.01,
+        "sibling_macro_f1_pct": 93.02
+      },
+      {
+        "train_samples_total": 1820,
+        "train_samples_per_class": 140,
+        "global_macro_f1_pct": 95.98,
+        "global_macro_f1_std_pct": 0.7,
+        "sibling_macro_f1_pct": 95.19
+      },
+      {
+        "train_samples_total": 2730,
+        "train_samples_per_class": 210,
+        "global_macro_f1_pct": 96.35,
+        "global_macro_f1_std_pct": 0.75,
+        "sibling_macro_f1_pct": 95.64
+      },
+      {
+        "train_samples_total": 3640,
+        "train_samples_per_class": 280,
+        "global_macro_f1_pct": 96.14,
+        "global_macro_f1_std_pct": 0.91,
+        "sibling_macro_f1_pct": 95.4
+      }
+    ],
+    "per_class_f1_pct": {
+      "02.02": 98.99,
+      "02.04": 99.72,
+      "03.01": 96.47,
+      "06.01": 99.01,
+      "06.03": 94.92,
+      "06.04": 95.01,
+      "09.01": 97.98,
+      "12.16": 94.36,
+      "14.02": 88.92,
+      "14.03": 90.86,
+      "14.04": 97.2,
+      "26.05": 98.85,
+      "32.01": 99.43
+    },
+    "confusion_matrix": [
+      [
+        344,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        350,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        342,
+        0,
+        0,
+        1,
+        2,
+        2,
+        3,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        351,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        327,
+        10,
+        0,
+        0,
+        3,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        14,
+        333,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        340,
+        2,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        326,
+        9,
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        5,
+        313,
+        12,
+        14,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        1,
+        1,
+        0,
+        3,
+        22,
+        318,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        347,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        344,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        346
+      ]
+    ]
+  },
+  "corpus_audit": {
+    "total_audited_records": 9000,
+    "raw_multiclass_records_simplified": 595,
+    "cleanlab_issues_in_stratum_a": 33,
+    "excluded_from_clean_training": 87,
+    "mad_point_outliers_in_stratum_a": 94,
+    "isoforest_collective_outliers_total": 1119,
+    "deferred_total_blind": 486,
+    "deferred_known_applicant": 128,
+    "deferred_provisional_estimates": 28,
+    "deferred_abstained_incerta": 458,
+    "deferred_false_valid_low_conf": 0,
+    "deferred_blind_top1_hits_in_basket": 0,
+    "deferred_evaluated_in_basket": 0,
+    "masked_benchmark_coverage_pct": 42.51,
+    "masked_benchmark_top1_at_045_pct": 71.93,
+    "masked_benchmark_top3_at_045_pct": 83.61,
+    "stratum_label_counts": {
+      "A_recent": {
+        "VALID_AND_UPDATED": 4404,
+        "POSSIBLE_MISCLASSIFICATION": 146
+      },
+      "B_historical": {
+        "VALID_AND_UPDATED": 2812,
+        "POSSIBLE_MISCLASSIFICATION": 190,
+        "NEEDS_UPDATE_DRIFT": 248
+      },
+      "C_noisy": {
+        "POSSIBLE_MISCLASSIFICATION": 260,
+        "VALID_AND_UPDATED": 440
+      },
+      "D_deferred": {
+        "UNVERIFIABLE_DEFERRED": 486,
+        "VALID_AND_UPDATED": 13,
+        "POSSIBLE_MISCLASSIFICATION": 1
+      }
+    },
+    "stratum_needs_level2_counts": {
+      "A_recent": 189,
+      "B_historical": 181,
+      "C_noisy": 359,
+      "D_deferred": 491
+    },
+    "sample_cleanlab_outliers": [
+      {
+        "design_number": "015090315-0001",
+        "stratum": "A_recent",
+        "application_date": "2025-01-16",
+        "primary_declared_code": "03.01",
+        "predicted_code": "14.02",
+        "predicted_concept_id": "15738953",
+        "predicted_designclass_term": "Computer servers",
+        "confidence": 1.0,
+        "audit_label": "POSSIBLE_MISCLASSIFICATION",
+        "text_snippet": "Tastiere per computer | Computer keyboards",
+        "rationale": "Cleanlab self_conf=0.000 vs 03.01"
+      },
+      {
+        "design_number": "015103941-0001",
+        "stratum": "A_recent",
+        "application_date": "2025-05-23",
+        "primary_declared_code": "06.04",
+        "predicted_code": "14.02",
+        "predicted_concept_id": "3288",
+        "predicted_designclass_term": "SCHERMI E MONITOR | SCREENS AND MONITORS",
+        "confidence": 0.988,
+        "audit_label": "POSSIBLE_MISCLASSIFICATION",
+        "text_snippet": "Monitor | Monitors",
+        "rationale": "Cleanlab self_conf=0.000 vs 06.04"
+      },
+      {
+        "design_number": "015089855-0001",
+        "stratum": "A_recent",
+        "application_date": "2025-01-13",
+        "primary_declared_code": "12.16",
+        "predicted_code": "14.02",
+        "predicted_concept_id": "2778",
+        "predicted_designclass_term": "COMPUTER E TERMINALI | COMPUTERS AND TERMINALS",
+        "confidence": 0.991,
+        "audit_label": "POSSIBLE_MISCLASSIFICATION",
+        "text_snippet": "Joystick per computer | Joysticks for computers",
+        "rationale": "Cleanlab self_conf=0.000 vs 12.16"
+      },
+      {
+        "design_number": "015089740-0001",
+        "stratum": "A_recent",
+        "application_date": "2025-01-13",
+        "primary_declared_code": "12.16",
+        "predicted_code": "14.02",
+        "predicted_concept_id": "2778",
+        "predicted_designclass_term": "COMPUTER E TERMINALI | COMPUTERS AND TERMINALS",
+        "confidence": 0.991,
+        "audit_label": "POSSIBLE_MISCLASSIFICATION",
+        "text_snippet": "Joystick per computer | Joysticks for computers",
+        "rationale": "Cleanlab self_conf=0.000 vs 12.16"
+      },
+      {
+        "design_number": "015091812-0001",
+        "stratum": "A_recent",
+        "application_date": "2025-02-01",
+        "primary_declared_code": "06.01",
+        "predicted_code": "06.03",
+        "predicted_concept_id": "HDB:06.03:01",
+        "predicted_designclass_term": "Tavoli e mobili simili | Tables and similar furniture",
+        "confidence": 1.0,
+        "audit_label": "POSSIBLE_MISCLASSIFICATION",
+        "text_snippet": "Tavoli | Tables",
+        "rationale": "Cleanlab self_conf=0.000 vs 06.01"
+      },
+      {
+        "design_number": "015098235-0001",
+        "stratum": "A_recent",
+        "application_date": "2025-04-08",
+        "primary_declared_code": "14.02",
+        "predicted_code": "14.04",
+        "predicted_concept_id": "HDB:14.04:01",
+        "predicted_designclass_term": "Interfacce utente grafiche e icone | Graphical user interfaces and icons",
+        "confidence": 0.999,
+        "audit_label": "POSSIBLE_MISCLASSIFICATION",
+        "text_snippet": "Interfacce grafiche per utenti [visualizzazione di schermi di computer] | Graphical u",
+        "rationale": "Cleanlab self_conf=0.000 vs 14.02"
+      },
+      {
+        "design_number": "015098235-0002",
+        "stratum": "A_recent",
+        "application_date": "2025-04-08",
+        "primary_declared_code": "14.02",
+        "predicted_code": "14.04",
+        "predicted_concept_id": "HDB:14.04:01",
+        "predicted_designclass_term": "Interfacce utente grafiche e icone | Graphical user interfaces and icons",
+        "confidence": 0.999,
+        "audit_label": "POSSIBLE_MISCLASSIFICATION",
+        "text_snippet": "Interfacce grafiche per utenti [visualizzazione di schermi di computer] | Graphical u",
+        "rationale": "Cleanlab self_conf=0.000 vs 14.02"
+      },
+      {
+        "design_number": "015100843-0003",
+        "stratum": "A_recent",
+        "application_date": "2025-04-30",
+        "primary_declared_code": "14.02",
+        "predicted_code": "14.03",
+        "predicted_concept_id": "2792",
+        "predicted_designclass_term": "TELECOMANDI SENZA FILI | WIRELESS REMOTE CONTROLS",
+        "confidence": 0.999,
+        "audit_label": "POSSIBLE_MISCLASSIFICATION",
+        "text_snippet": "Telecomandi [senza fili] | Remote controls [wireless]",
+        "rationale": "Cleanlab self_conf=0.001 vs 14.02"
+      }
+    ],
+    "sample_drift_cases": [
+      {
+        "design_number": "001470256-0080",
+        "stratum": "B_historical",
+        "application_date": "2019-01-31",
+        "primary_declared_code": "32.00",
+        "predicted_code": "32.01",
+        "predicted_concept_id": "HDB:32.01:02",
+        "predicted_designclass_term": "Simboli grafici e loghi, motivi di superficie, ornamenti | Graphic symbols and logos, surface patterns, ornamentation",
+        "confidence": 0.978,
+        "audit_label": "NEEDS_UPDATE_DRIFT",
+        "text_snippet": "Mausolei (Ornamento per -) | Mausoleums (Ornamentation for -)",
+        "rationale": "Taxonomic Drift WIPO documentato (32.00 -> 32.01)."
+      },
+      {
+        "design_number": "001470256-0081",
+        "stratum": "B_historical",
+        "application_date": "2019-01-31",
+        "primary_declared_code": "32.00",
+        "predicted_code": "32.01",
+        "predicted_concept_id": "HDB:32.01:02",
+        "predicted_designclass_term": "Simboli grafici e loghi, motivi di superficie, ornamenti | Graphic symbols and logos, surface patterns, ornamentation",
+        "confidence": 0.978,
+        "audit_label": "NEEDS_UPDATE_DRIFT",
+        "text_snippet": "Mausolei (Ornamento per -) | Mausoleums (Ornamentation for -)",
+        "rationale": "Taxonomic Drift WIPO documentato (32.00 -> 32.01)."
+      },
+      {
+        "design_number": "001470256-0082",
+        "stratum": "B_historical",
+        "application_date": "2019-01-31",
+        "primary_declared_code": "32.00",
+        "predicted_code": "32.01",
+        "predicted_concept_id": "HDB:32.01:02",
+        "predicted_designclass_term": "Simboli grafici e loghi, motivi di superficie, ornamenti | Graphic symbols and logos, surface patterns, ornamentation",
+        "confidence": 0.978,
+        "audit_label": "NEEDS_UPDATE_DRIFT",
+        "text_snippet": "Mausolei (Ornamento per -) | Mausoleums (Ornamentation for -)",
+        "rationale": "Taxonomic Drift WIPO documentato (32.00 -> 32.01)."
+      },
+      {
+        "design_number": "001470256-0091",
+        "stratum": "B_historical",
+        "application_date": "2019-01-31",
+        "primary_declared_code": "32.00",
+        "predicted_code": "32.01",
+        "predicted_concept_id": "HDB:32.01:02",
+        "predicted_designclass_term": "Simboli grafici e loghi, motivi di superficie, ornamenti | Graphic symbols and logos, surface patterns, ornamentation",
+        "confidence": 0.978,
+        "audit_label": "NEEDS_UPDATE_DRIFT",
+        "text_snippet": "Mausolei (Ornamento per -) | Mausoleums (Ornamentation for -)",
+        "rationale": "Taxonomic Drift WIPO documentato (32.00 -> 32.01)."
+      },
+      {
+        "design_number": "001470256-0092",
+        "stratum": "B_historical",
+        "application_date": "2019-01-31",
+        "primary_declared_code": "32.00",
+        "predicted_code": "32.01",
+        "predicted_concept_id": "HDB:32.01:02",
+        "predicted_designclass_term": "Simboli grafici e loghi, motivi di superficie, ornamenti | Graphic symbols and logos, surface patterns, ornamentation",
+        "confidence": 0.978,
+        "audit_label": "NEEDS_UPDATE_DRIFT",
+        "text_snippet": "Mausolei (Ornamento per -) | Mausoleums (Ornamentation for -)",
+        "rationale": "Taxonomic Drift WIPO documentato (32.00 -> 32.01)."
+      },
+      {
+        "design_number": "001470256-0103",
+        "stratum": "B_historical",
+        "application_date": "2019-01-31",
+        "primary_declared_code": "32.00",
+        "predicted_code": "32.01",
+        "predicted_concept_id": "HDB:32.01:02",
+        "predicted_designclass_term": "Simboli grafici e loghi, motivi di superficie, ornamenti | Graphic symbols and logos, surface patterns, ornamentation",
+        "confidence": 0.978,
+        "audit_label": "NEEDS_UPDATE_DRIFT",
+        "text_snippet": "Mausolei (Ornamento per -) | Mausoleums (Ornamentation for -)",
+        "rationale": "Taxonomic Drift WIPO documentato (32.00 -> 32.01)."
+      },
+      {
+        "design_number": "001470256-0105",
+        "stratum": "B_historical",
+        "application_date": "2019-01-31",
+        "primary_declared_code": "32.00",
+        "predicted_code": "32.01",
+        "predicted_concept_id": "HDB:32.01:02",
+        "predicted_designclass_term": "Simboli grafici e loghi, motivi di superficie, ornamenti | Graphic symbols and logos, surface patterns, ornamentation",
+        "confidence": 0.978,
+        "audit_label": "NEEDS_UPDATE_DRIFT",
+        "text_snippet": "Mausolei (Ornamento per -) | Mausoleums (Ornamentation for -)",
+        "rationale": "Taxonomic Drift WIPO documentato (32.00 -> 32.01)."
+      },
+      {
+        "design_number": "001470256-0113",
+        "stratum": "B_historical",
+        "application_date": "2019-01-31",
+        "primary_declared_code": "32.00",
+        "predicted_code": "32.01",
+        "predicted_concept_id": "HDB:32.01:02",
+        "predicted_designclass_term": "Simboli grafici e loghi, motivi di superficie, ornamenti | Graphic symbols and logos, surface patterns, ornamentation",
+        "confidence": 0.978,
+        "audit_label": "NEEDS_UPDATE_DRIFT",
+        "text_snippet": "Mausolei (Ornamento per -) | Mausoleums (Ornamentation for -)",
+        "rationale": "Taxonomic Drift WIPO documentato (32.00 -> 32.01)."
+      }
+    ]
+  }
+}

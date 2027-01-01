@@ -1,0 +1,57 @@
+{
+  "source": "WIPO Locarno Historical Concordance Subset (LOC-12..14 -> LOC-15)",
+  "effective_loc15_date": "2025-01-01",
+  "structural_renumbering": {
+    "32.00": [
+      "32.01"
+    ]
+  },
+  "lexical_drift_rules": {
+    "14.02->14.04": [
+      "interfac",
+      "grafic",
+      "gui",
+      "icon",
+      "screen",
+      "scherm",
+      "display"
+    ],
+    "14.03->14.04": [
+      "interfac",
+      "grafic",
+      "gui",
+      "icon",
+      "screen",
+      "scherm",
+      "display"
+    ],
+    "14.02->14.03": [
+      "smart",
+      "wearable",
+      "indossab",
+      "watch",
+      "orolog",
+      "modem",
+      "router"
+    ],
+    "14.03->14.02": [
+      "smart",
+      "tablet",
+      "termin",
+      "elabor",
+      "comput",
+      "usb",
+      "dongle"
+    ],
+    "12.16->26.05": [
+      "fari",
+      "fanal",
+      "lamp",
+      "luce",
+      "luci",
+      "light",
+      "led",
+      "illumin"
+    ]
+  }
+}
